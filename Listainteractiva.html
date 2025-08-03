@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tareas Interactiva</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #acb6e5);
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #app {
+        background: #fff;
+        max-width: 500px;
+        width: 100%;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      .input-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      button {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        opacity: 0.8;
+      }
+      .btn-add {
+        background-color: #4caf50;
+        color: white;
+      }
+      .btn-sort {
+        background-color: #2196f3;
+        color: white;
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      .btn-delete {
+        background-color: #f44336;
+        color: white;
+        margin-left: 10px;
+      }
+      #search {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+      }
+      ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        padding: 12px;
+        margin: 8px 0;
+        background: #f9f9f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 8px;
+        transition: transform 0.2s;
+      }
+      li:hover {
+        transform: scale(1.02);
+        background: #f1f1f1;
+      }
+      .completed {
+        text-decoration: line-through;
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h2>📋 Mi Lista de Tareas</h2>
+
+      <div class="input-container">
+        <input type="text" id="taskInput" placeholder="Escribe una tarea..." />
+        <button class="btn-add" onclick="addTask()">Agregar</button>
+      </div>
+
+      <input type="text" id="search" placeholder="🔍 Buscar tarea..." />
+
+      <button class="btn-sort" onclick="sortTasks()">
+        Ordenar alfabéticamente
+      </button>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      // Cargar tareas al iniciar
+      document.addEventListener("DOMContentLoaded", loadTasks);
+
+      function loadTasks() {
+        const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        tasks.forEach((task) => createTaskElement(task.text, task.completed));
+      }
+
+      function saveTasks() {
+        const tasks = [];
+        document.querySelectorAll("li").forEach((li) => {
+          tasks.push({
+            text: li.querySelector("span").textContent,
+            completed: li.querySelector("span").classList.contains("completed"),
+          });
+        });
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+      }
+
+      function addTask() {
+        const input = document.getElementById("taskInput");
+        const text = input.value.trim();
+        if (text !== "") {
+          createTaskElement(text);
+          input.value = "";
+          saveTasks();
+        } else {
+          alert("Por favor, escribe una tarea.");
+        }
+      }
+
+      function createTaskElement(text, completed = false) {
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.textContent = text;
+        if (completed) span.classList.add("completed");
+
+        // Completar tarea con un clic
+        span.addEventListener("click", () => {
+          span.classList.toggle("completed");
+          saveTasks();
+        });
+
+        // Editar con doble clic
+        span.addEventListener("dblclick", () => {
+          const nuevoTexto = prompt("Edita la tarea:", span.textContent);
+          if (nuevoTexto && nuevoTexto.trim() !== "") {
+            span.textContent = nuevoTexto.trim();
+            saveTasks();
+          }
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Borrar";
+        deleteBtn.classList.add("btn-delete");
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+          saveTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+        document.getElementById("taskList").appendChild(li);
+      }
+
+      // Ordenar tareas alfabéticamente
+      function sortTasks() {
+        const list = document.getElementById("taskList");
+        const items = Array.from(list.querySelectorAll("li"));
+        items.sort((a, b) =>
+          a
+            .querySelector("span")
+            .textContent.localeCompare(
+              b.querySelector("span").textContent,
+              "es"
+            )
+        );
+        list.innerHTML = "";
+        items.forEach((item) => list.appendChild(item));
+        saveTasks();
+      }
+
+      // Filtro de búsqueda en vivo
+      document.getElementById("search").addEventListener("input", function () {
+        const filter = this.value.toLowerCase();
+        document.querySelectorAll("#taskList li").forEach((li) => {
+          const text = li.querySelector("span").textContent.toLowerCase();
+          li.style.display = text.includes(filter) ? "" : "none";
+        });
+      });
+    </script>
+  </body>
+</html>

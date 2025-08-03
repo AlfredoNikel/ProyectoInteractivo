@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 500px;
+  padding: 30px;
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #2575fc;
+}
+
+.question {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 20px 0;
+  color: #333;
+}
+
+.options {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  background: #f0f0f0;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 16px;
+  text-align: left;
+}
+
+.option:hover {
+  background: #e0e0ff;
+}
+
+.option input {
+  margin-right: 10px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #2575fc;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  margin: 10px 5px;
+}
+
+.button:hover {
+  background: #6a11cb;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #444;
+}
+
+#feedback {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+#timer {
+  font-size: 16px;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #ff5722;
+}
+
+.hide {
+  display: none;
+}
+
+/* Historial */
+.result h3 {
+  margin-top: 20px;
+  color: #2575fc;
+}
+
+.result p {
+  margin: 5px 0;
+  font-size: 15px;
+  color: #333;
+}
